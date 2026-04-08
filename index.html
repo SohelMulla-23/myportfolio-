@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | .NET Full-Stack Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --text: #c9d1d9;
+  --accent: #58a6ff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  padding: 40px 0;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  color: var(--text);
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav a:hover { color: var(--accent); }
+
+.hero {
+  padding: 100px 0;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero span { color: var(--accent); }
+
+.hero p {
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 15px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+section {
+  padding: 80px 0;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.skills span {
+  display: inline-block;
+  background: #21262d;
+  padding: 8px 12px;
+  margin: 5px;
+  border-radius: 5px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.9rem;
+  color: #8b949e;
+}
+
+/* Responsive */
+@media(max-width:768px) {
+  .hero h1 { font-size: 2.2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <nav>
+    <h3>YourName</h3>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero container">
+  <h1>Building <span>Scalable .NET Solutions</span></h1>
+  <p>Senior ASP.NET Developer with 5+ years of experience delivering enterprise-grade applications using C#, .NET Core, and modern web technologies.</p>
+  <a href="#projects" class="btn">View Work</a>
+  <a href="#contact" class="btn">Contact Me</a>
+</section>
+
+<section id="about" class="container">
+  <h2>About Me</h2>
+  <p>
+    I’m a results-driven .NET Full-Stack Developer specializing in building scalable web applications, RESTful APIs, and enterprise systems. 
+    I focus on performance optimization, clean architecture, and delivering business impact.
+  </p>
+</section>
+
+<section id="skills" class="container">
+  <h2>Skills</h2>
+  <div class="skills">
+    <span>C#</span>
+    <span>ASP.NET Core MVC</span>
+    <span>.NET Framework</span>
+    <span>REST APIs</span>
+    <span>Entity Framework</span>
+    <span>SQL Server</span>
+    <span>Angular</span>
+    <span>JavaScript</span>
+    <span>HTML/CSS</span>
+    <span>GitHub</span>
+    <span>Agile/Scrum</span>
+  </div>
+</section>
+
+<section id="projects" class="container">
+  <h2>Projects</h2>
+
+  <div class="card">
+    <h3>Employee Management System</h3>
+    <p>Built a scalable system to manage employee data, timesheets, and role-based access for enterprise use.</p>
+    <p><strong>Tech:</strong> C#, ASP.NET Core MVC, Angular, SQL Server</p>
+  </div>
+
+  <div class="card">
+    <h3>Timesheet Management System</h3>
+    <p>Automated timesheet workflows and approval processes, improving efficiency and reducing manual effort.</p>
+    <p><strong>Tech:</strong> ASP.NET Core, Entity Framework, Angular</p>
+  </div>
+
+  <div class="card">
+    <h3>Service Desk Application</h3>
+    <p>Developed a ticket lifecycle system with SLA tracking and performance dashboards.</p>
+    <p><strong>Tech:</strong> ASP.NET Core MVC, SQL Server</p>
+  </div>
+
+</section>
+
+<section id="contact" class="container">
+  <h2>Contact</h2>
+  <p>Email: your@email.com</p>
+  <p>GitHub: https://github.com/yourprofile</p>
+  <p>LinkedIn: https://linkedin.com/in/yourprofile</p>
+</section>
+
+<footer>
+  <p>© 2026 Your Name</p>
+</footer>
+
+</body>
+</html>
