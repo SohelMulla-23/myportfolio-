@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Name | .NET Full-Stack Developer</title>
+<title>Your Name | Senior .NET Developer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
@@ -15,191 +15,303 @@
   --accent: #58a6ff;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
 
 body {
   font-family: 'Inter', sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
 }
 
+/* Glow background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(88,166,255,0.15), transparent 70%);
+  top: -200px;
+  right: -200px;
+  z-index: -1;
+}
+
+/* Layout */
 .container {
   width: 90%;
   max-width: 1100px;
   margin: auto;
 }
 
-header {
-  padding: 40px 0;
-}
-
+/* Navbar */
 nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:30px 0;
 }
 
 nav a {
   color: var(--text);
-  margin-left: 20px;
-  text-decoration: none;
+  margin-left:20px;
+  text-decoration:none;
+  position: relative;
 }
 
-nav a:hover { color: var(--accent); }
+nav a::after {
+  content:"";
+  position:absolute;
+  width:0;
+  height:2px;
+  bottom:-5px;
+  left:0;
+  background:var(--accent);
+  transition:0.3s;
+}
 
+nav a:hover::after {
+  width:100%;
+}
+
+/* Hero */
 .hero {
-  padding: 100px 0;
+  padding:120px 0;
 }
 
 .hero h1 {
-  font-size: 3rem;
-  margin-bottom: 20px;
+  font-size:3rem;
+  margin-bottom:20px;
 }
 
-.hero span { color: var(--accent); }
+.hero span {
+  color: var(--accent);
+}
+
+.typing {
+  color: var(--accent);
+  border-right: 2px solid var(--accent);
+  padding-right:5px;
+}
 
 .hero p {
-  max-width: 600px;
-  margin-bottom: 30px;
+  max-width:600px;
+  margin-bottom:30px;
+  opacity:0.8;
 }
 
+/* Buttons */
 .btn {
-  padding: 12px 24px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-  margin-right: 15px;
-  transition: 0.3s;
+  padding:12px 24px;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  text-decoration:none;
+  margin-right:15px;
+  transition:0.3s;
 }
 
 .btn:hover {
-  background: var(--accent);
-  color: #000;
+  background:var(--accent);
+  color:#000;
+  box-shadow:0 0 20px rgba(88,166,255,0.4);
 }
 
+/* Sections */
 section {
-  padding: 80px 0;
+  padding:80px 0;
 }
 
 h2 {
-  margin-bottom: 20px;
-  font-size: 2rem;
+  margin-bottom:20px;
+  font-size:2rem;
 }
 
+/* Cards */
 .card {
-  background: var(--card);
-  padding: 20px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  transition: transform 0.3s;
+  background:var(--card);
+  padding:20px;
+  margin-bottom:20px;
+  border-radius:10px;
+  transition:0.4s;
+  opacity:0;
+  transform: translateY(40px);
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform:translateY(-8px) scale(1.01);
 }
 
+/* Skills */
 .skills span {
-  display: inline-block;
-  background: #21262d;
-  padding: 8px 12px;
-  margin: 5px;
-  border-radius: 5px;
+  display:inline-block;
+  background:#21262d;
+  padding:8px 12px;
+  margin:5px;
+  border-radius:5px;
+  transition:0.3s;
 }
 
+.skills span:hover {
+  background: var(--accent);
+  color:#000;
+}
+
+/* Reveal active */
+.show {
+  opacity:1 !important;
+  transform:translateY(0) !important;
+}
+
+/* Footer */
 footer {
-  text-align: center;
-  padding: 40px 0;
-  font-size: 0.9rem;
-  color: #8b949e;
+  text-align:center;
+  padding:40px 0;
+  font-size:0.9rem;
+  color:#8b949e;
 }
 
 /* Responsive */
 @media(max-width:768px) {
-  .hero h1 { font-size: 2.2rem; }
+  .hero h1 { font-size:2.2rem; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="container">
-  <nav>
-    <h3>YourName</h3>
-    <div>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+<div class="container">
+<nav>
+  <h3>YourName</h3>
+  <div>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-<section class="hero container">
-  <h1>Building <span>Scalable .NET Solutions</span></h1>
-  <p>Senior ASP.NET Developer with 5+ years of experience delivering enterprise-grade applications using C#, .NET Core, and modern web technologies.</p>
+<section class="hero">
+  <h1>
+    Building <span class="typing"></span>
+  </h1>
+  <p>
+    Senior ASP.NET Developer with 5+ years of experience building scalable, high-performance enterprise applications.
+  </p>
   <a href="#projects" class="btn">View Work</a>
   <a href="#contact" class="btn">Contact Me</a>
 </section>
 
-<section id="about" class="container">
+<section id="about">
   <h2>About Me</h2>
-  <p>
-    I’m a results-driven .NET Full-Stack Developer specializing in building scalable web applications, RESTful APIs, and enterprise systems. 
-    I focus on performance optimization, clean architecture, and delivering business impact.
-  </p>
+  <div class="card reveal">
+    <p>
+      I specialize in designing and developing scalable .NET applications with strong focus on performance,
+      clean architecture, and real business impact.
+    </p>
+  </div>
 </section>
 
-<section id="skills" class="container">
+<section id="skills">
   <h2>Skills</h2>
-  <div class="skills">
+  <div class="card reveal skills">
     <span>C#</span>
-    <span>ASP.NET Core MVC</span>
-    <span>.NET Framework</span>
+    <span>ASP.NET Core</span>
     <span>REST APIs</span>
     <span>Entity Framework</span>
     <span>SQL Server</span>
     <span>Angular</span>
     <span>JavaScript</span>
-    <span>HTML/CSS</span>
     <span>GitHub</span>
-    <span>Agile/Scrum</span>
+    <span>Agile</span>
   </div>
 </section>
 
-<section id="projects" class="container">
+<section id="projects">
   <h2>Projects</h2>
 
-  <div class="card">
+  <div class="card reveal">
     <h3>Employee Management System</h3>
-    <p>Built a scalable system to manage employee data, timesheets, and role-based access for enterprise use.</p>
-    <p><strong>Tech:</strong> C#, ASP.NET Core MVC, Angular, SQL Server</p>
+    <p>Enterprise system for managing employees, roles, and timesheets with secure access control.</p>
   </div>
 
-  <div class="card">
-    <h3>Timesheet Management System</h3>
-    <p>Automated timesheet workflows and approval processes, improving efficiency and reducing manual effort.</p>
-    <p><strong>Tech:</strong> ASP.NET Core, Entity Framework, Angular</p>
+  <div class="card reveal">
+    <h3>Timesheet System</h3>
+    <p>Automated workflow reducing manual processing and improving efficiency.</p>
   </div>
 
-  <div class="card">
-    <h3>Service Desk Application</h3>
-    <p>Developed a ticket lifecycle system with SLA tracking and performance dashboards.</p>
-    <p><strong>Tech:</strong> ASP.NET Core MVC, SQL Server</p>
+  <div class="card reveal">
+    <h3>Service Desk</h3>
+    <p>Ticket lifecycle system with SLA tracking and performance dashboards.</p>
   </div>
 
 </section>
 
-<section id="contact" class="container">
+<section id="contact">
   <h2>Contact</h2>
-  <p>Email: your@email.com</p>
-  <p>GitHub: https://github.com/yourprofile</p>
-  <p>LinkedIn: https://linkedin.com/in/yourprofile</p>
+  <div class="card reveal">
+    <p>Email: your@email.com</p>
+    <p>GitHub: github.com/yourprofile</p>
+    <p>LinkedIn: linkedin.com/in/yourprofile</p>
+  </div>
 </section>
 
 <footer>
-  <p>© 2026 Your Name</p>
+  © 2026 Your Name
 </footer>
+
+</div>
+
+<script>
+// Typing animation
+const words = ["Scalable Systems", "Enterprise APIs", "Modern Web Apps"];
+let i = 0, j = 0, current = "", isDeleting = false;
+const typingEl = document.querySelector(".typing");
+
+function type() {
+  current = words[i];
+  
+  if (isDeleting) {
+    typingEl.textContent = current.substring(0, j--);
+  } else {
+    typingEl.textContent = current.substring(0, j++);
+  }
+
+  if (!isDeleting && j === current.length) {
+    isDeleting = true;
+    setTimeout(type, 1200);
+    return;
+  }
+
+  if (isDeleting && j === 0) {
+    isDeleting = false;
+    i = (i + 1) % words.length;
+  }
+
+  setTimeout(type, isDeleting ? 50 : 100);
+}
+
+type();
+
+// Scroll reveal
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  const trigger = window.innerHeight * 0.85;
+
+  reveals.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < trigger) {
+      el.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+</script>
 
 </body>
 </html>
