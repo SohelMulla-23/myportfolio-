@@ -4,23 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Name | Senior .NET Developer</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --bg: #0d1117;
-  --card: #161b22;
   --text: #c9d1d9;
   --accent: #58a6ff;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
+* { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
 
 body {
   font-family: 'Inter', sans-serif;
@@ -28,80 +20,37 @@ body {
   color: var(--text);
 }
 
-/* Glow background */
-body::before {
-  content: "";
+/* Floating orbs */
+.orb, .orb2 {
   position: fixed;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(88,166,255,0.15), transparent 70%);
-  top: -200px;
-  right: -200px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(88,166,255,0.2), transparent 70%);
+  filter: blur(40px);
   z-index: -1;
+  animation: float 8s infinite ease-in-out;
 }
+.orb { top: 10%; left: 70%; }
+.orb2 { top: 60%; left: 10%; animation-delay: 4s; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
 
-/* Layout */
-.container {
-  width: 90%;
-  max-width: 1100px;
-  margin: auto;
-}
+/* Container */
+.container { width:90%; max-width:1100px; margin:auto; }
 
 /* Navbar */
-nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:30px 0;
-}
-
-nav a {
-  color: var(--text);
-  margin-left:20px;
-  text-decoration:none;
-  position: relative;
-}
-
+nav { display:flex; justify-content:space-between; padding:30px 0; }
+nav a { color:var(--text); margin-left:20px; text-decoration:none; position: relative; }
 nav a::after {
-  content:"";
-  position:absolute;
-  width:0;
-  height:2px;
-  bottom:-5px;
-  left:0;
-  background:var(--accent);
-  transition:0.3s;
+  content:""; position:absolute; width:0; height:2px; bottom:-5px; left:0; background:var(--accent); transition:0.3s;
 }
-
-nav a:hover::after {
-  width:100%;
-}
+nav a:hover::after { width:100%; }
 
 /* Hero */
-.hero {
-  padding:120px 0;
-}
-
-.hero h1 {
-  font-size:3rem;
-  margin-bottom:20px;
-}
-
-.hero span {
-  color: var(--accent);
-}
-
-.typing {
-  color: var(--accent);
-  border-right: 2px solid var(--accent);
-  padding-right:5px;
-}
-
-.hero p {
-  max-width:600px;
-  margin-bottom:30px;
-  opacity:0.8;
-}
+.hero { padding:120px 0; }
+.hero h1 { font-size:3rem; margin-bottom:20px; }
+.hero span { color: var(--accent); }
+.typing { color:var(--accent); border-right:2px solid var(--accent); padding-right:5px; }
+.hero p { max-width:600px; margin-bottom:30px; opacity:0.8; }
 
 /* Buttons */
 .btn {
@@ -112,94 +61,131 @@ nav a:hover::after {
   margin-right:15px;
   transition:0.3s;
 }
+.btn:hover { background:var(--accent); color:#000; box-shadow:0 0 20px rgba(88,166,255,0.4); }
 
-.btn:hover {
-  background:var(--accent);
-  color:#000;
-  box-shadow:0 0 20px rgba(88,166,255,0.4);
-}
-
-/* Sections */
-section {
-  padding:80px 0;
-}
-
-h2 {
-  margin-bottom:20px;
-  font-size:2rem;
-}
-
-/* Cards */
+/* Glass Cards */
 .card {
-  background:var(--card);
+  background: rgba(22,27,34,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(88,166,255,0.15);
   padding:20px;
   margin-bottom:20px;
-  border-radius:10px;
+  border-radius:12px;
   transition:0.4s;
   opacity:0;
-  transform: translateY(40px);
+  transform:translateY(40px);
 }
+.card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 0 25px rgba(88,166,255,0.15); }
 
-.card:hover {
-  transform:translateY(-8px) scale(1.01);
-}
-
-/* Skills */
-.skills span {
+/* Skills Neon Wall */
+.skills-wall span {
   display:inline-block;
-  background:#21262d;
-  padding:8px 12px;
-  margin:5px;
-  border-radius:5px;
+  margin:8px;
+  padding:10px 14px;
+  border-radius:6px;
+  color:var(--accent);
+  border:1px solid rgba(88,166,255,0.3);
   transition:0.3s;
 }
-
-.skills span:hover {
-  background: var(--accent);
+.skills-wall span:hover {
+  background:var(--accent);
   color:#000;
+  box-shadow:0 0 8px var(--accent),0 0 16px var(--accent),0 0 24px rgba(88,166,255,0.6);
 }
 
-/* Reveal active */
-.show {
-  opacity:1 !important;
-  transform:translateY(0) !important;
+/* Projects */
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+}
+.project-card {
+  background: rgba(22,27,34,0.6);
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.4s;
+  opacity:0;
+  transform:translateY(40px);
+  border:1px solid rgba(88,166,255,0.15);
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.project-card:hover { transform:translateY(-12px) scale(1.01); border-color:var(--accent); box-shadow:0 20px 40px rgba(88,166,255,0.15); }
+.project-preview {
+  width:100%; height:220px; display:flex; align-items:center; justify-content:center;
+  font-size:3rem; color:rgba(88,166,255,0.3); background: linear-gradient(135deg,#1f2937 0%,#111827 100%);
+  position: relative; overflow:hidden;
+}
+.project-preview::before {
+  content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(90deg, transparent, rgba(88,166,255,0.1), transparent);
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
+.project-content { padding:24px; flex-grow:1; display:flex; flex-direction:column; }
+.project-content h3 { font-size:1.3rem; margin-bottom:12px; color:#fff; }
+.project-content p { color:#8b949e; margin-bottom:16px; flex-grow:1; }
+.project-tech { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.tech-badge { display:inline-block; background: rgba(88,166,255,0.1); color: var(--accent); padding:6px 12px; border-radius:20px; font-size:0.75rem; font-weight:600; border:1px solid rgba(88,166,255,0.3); transition:0.3s; }
+.tech-badge:hover { background: var(--accent); color:#000; border-color: var(--accent); }
+.project-links { display:flex; gap:12px; }
+.project-btn { flex:1; padding:12px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; background:transparent; border-radius:6px; text-align:center; font-size:0.9rem; transition:0.3s; font-weight:600; cursor:pointer; }
+.project-btn:hover { background: var(--accent); color:#000; }
+
+/* Reveal */
+.show { opacity:1 !important; transform:translateY(0) !important; }
+
+section { padding:80px 0; }
+h2 { margin-bottom:20px; font-size:2rem; }
+
+/* Modal for Case Study */
+#modal {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.8); justify-content:center; align-items:center;
+  z-index:1000;
+}
+#modal .modal-content {
+  background:#161b22; padding:30px; border-radius:12px; max-width:600px; width:90%;
+  color:#c9d1d9; position:relative;
+}
+#modal .close-btn {
+  position:absolute; top:10px; right:15px; background:var(--accent); border:none; color:#000; padding:5px 10px; cursor:pointer; border-radius:6px;
 }
 
-/* Footer */
-footer {
-  text-align:center;
-  padding:40px 0;
-  font-size:0.9rem;
-  color:#8b949e;
+/* System Design */
+.arch-diagram {
+  background: rgba(22,27,34,0.6); backdrop-filter:blur(12px); border-radius:12px;
+  padding:20px; margin-top:20px; text-align:center; opacity:0; transform:translateY(40px);
+  transition:0.4s;
 }
+.arch-diagram div { display:inline-block; padding:10px 15px; margin:10px; border:1px solid var(--accent); border-radius:6px; color:var(--accent); }
 
 /* Responsive */
-@media(max-width:768px) {
-  .hero h1 { font-size:2.2rem; }
-}
+@media(max-width:768px){ .hero h1{ font-size:2.2rem; } .project-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 
 <body>
-
+<div class="orb"></div><div class="orb orb2"></div>
 <div class="container">
+
 <nav>
-  <h3>YourName</h3>
-  <div>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
+<h3>YourName</h3>
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#architecture">Architecture</a>
+<a href="#contact">Contact</a>
+</div>
 </nav>
 
 <section class="hero">
-  <h1>
-    Building <span class="typing"></span>
-  </h1>
-  <p>
-    Senior ASP.NET Developer with 5+ years of experience building scalable, high-performance enterprise applications.
-  </p>
+  <h1>Building <span class="typing"></span></h1>
+  <p>Senior ASP.NET Developer delivering high-performance enterprise applications.</p>
   <a href="#projects" class="btn">View Work</a>
   <a href="#contact" class="btn">Contact Me</a>
 </section>
@@ -207,111 +193,110 @@ footer {
 <section id="about">
   <h2>About Me</h2>
   <div class="card reveal">
-    <p>
-      I specialize in designing and developing scalable .NET applications with strong focus on performance,
-      clean architecture, and real business impact.
-    </p>
+    Results-driven Senior ASP.NET Developer with 5+ years of experience delivering scalable, performant, enterprise web and Windows applications.
   </div>
 </section>
 
 <section id="skills">
-  <h2>Skills</h2>
-  <div class="card reveal skills">
-    <span>C#</span>
-    <span>ASP.NET Core</span>
-    <span>REST APIs</span>
-    <span>Entity Framework</span>
-    <span>SQL Server</span>
-    <span>Angular</span>
-    <span>JavaScript</span>
-    <span>GitHub</span>
-    <span>Agile</span>
-  </div>
+<h2>Skills</h2>
+<div class="card reveal skills-wall">
+<span>C#</span><span>ASP.NET Core</span><span>Entity Framework</span>
+<span>SQL Server</span><span>Angular</span><span>JavaScript</span>
+<span>REST APIs</span><span>GitHub</span><span>Agile</span>
+</div>
 </section>
 
 <section id="projects">
-  <h2>Projects</h2>
-
-  <div class="card reveal">
+<h2>Projects</h2>
+<div class="project-grid">
+<div class="project-card reveal" onclick="openModal('Employee Management System','Built scalable employee management system with RBAC, APIs, and optimized SQL. Technologies: C#, ASP.NET Core, Angular, SQL Server.')">
+  <div class="project-preview">👥</div>
+  <div class="project-content">
     <h3>Employee Management System</h3>
-    <p>Enterprise system for managing employees, roles, and timesheets with secure access control.</p>
+    <p>Enterprise system managing employees, roles, and timesheets securely.</p>
   </div>
+</div>
 
-  <div class="card reveal">
+<div class="project-card reveal" onclick="openModal('Timesheet System','Automated timesheet workflow reducing manual processing by 40%. Technologies: ASP.NET Core, Angular, SQL Server.')">
+  <div class="project-preview">⏱️</div>
+  <div class="project-content">
     <h3>Timesheet System</h3>
-    <p>Automated workflow reducing manual processing and improving efficiency.</p>
+    <p>Automated workflow improving efficiency and performance.</p>
   </div>
+</div>
 
-  <div class="card reveal">
+<div class="project-card reveal" onclick="openModal('Service Desk','Ticket lifecycle system with SLA dashboards. Technologies: ASP.NET Core, Angular, SQL Server.')">
+  <div class="project-preview">🎫</div>
+  <div class="project-content">
     <h3>Service Desk</h3>
-    <p>Ticket lifecycle system with SLA tracking and performance dashboards.</p>
+    <p>Ticketing system for incident tracking and SLA compliance.</p>
   </div>
+</div>
+</div>
+</section>
 
+<section id="architecture">
+<h2>System Design</h2>
+<div class="arch-diagram reveal">
+<div>Client: Angular UI</div>
+<div>API: ASP.NET Core</div>
+<div>Business Layer</div>
+<div>Database: SQL Server</div>
+</div>
 </section>
 
 <section id="contact">
-  <h2>Contact</h2>
-  <div class="card reveal">
-    <p>Email: your@email.com</p>
-    <p>GitHub: github.com/yourprofile</p>
-    <p>LinkedIn: linkedin.com/in/yourprofile</p>
-  </div>
+<h2>Contact</h2>
+<div class="card reveal">
+<p>Email: your@email.com</p>
+<p>GitHub: github.com/yourprofile</p>
+<p>LinkedIn: linkedin.com/in/yourprofile</p>
+</div>
 </section>
 
-<footer>
-  © 2026 Your Name
-</footer>
+<footer>© 2026 Your Name</footer>
 
+</div>
+
+<!-- Modal for Case Study -->
+<div id="modal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
 </div>
 
 <script>
 // Typing animation
-const words = ["Scalable Systems", "Enterprise APIs", "Modern Web Apps"];
-let i = 0, j = 0, current = "", isDeleting = false;
-const typingEl = document.querySelector(".typing");
-
-function type() {
-  current = words[i];
-  
-  if (isDeleting) {
-    typingEl.textContent = current.substring(0, j--);
-  } else {
-    typingEl.textContent = current.substring(0, j++);
-  }
-
-  if (!isDeleting && j === current.length) {
-    isDeleting = true;
-    setTimeout(type, 1200);
-    return;
-  }
-
-  if (isDeleting && j === 0) {
-    isDeleting = false;
-    i = (i + 1) % words.length;
-  }
-
-  setTimeout(type, isDeleting ? 50 : 100);
+const words = ["Scalable Systems","Enterprise APIs","Modern Web Apps"];
+let i=0,j=0,isDeleting=false;
+const typingEl=document.querySelector(".typing");
+function type(){
+ let currentWord = words[i];
+ typingEl.textContent = isDeleting ? currentWord.substring(0,j--) : currentWord.substring(0,j++);
+ if(!isDeleting && j===currentWord.length){ isDeleting=true; setTimeout(type,1200); return; }
+ if(isDeleting && j===0){ isDeleting=false; i=(i+1)%words.length; }
+ setTimeout(type,isDeleting?50:100);
 }
-
 type();
 
 // Scroll reveal
-const reveals = document.querySelectorAll(".reveal");
-
-function revealOnScroll() {
-  const trigger = window.innerHeight * 0.85;
-
-  reveals.forEach(el => {
-    const top = el.getBoundingClientRect().top;
-    if (top < trigger) {
-      el.classList.add("show");
-    }
-  });
+const reveals=document.querySelectorAll(".reveal");
+function revealOnScroll(){
+  const trigger=window.innerHeight*0.85;
+  reveals.forEach(el=>{ if(el.getBoundingClientRect().top<trigger){ el.classList.add("show"); }});
 }
-
-window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("scroll",revealOnScroll);
 revealOnScroll();
-</script>
 
+// Modal functions
+function openModal(title,desc){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modal-title").textContent=title;
+  document.getElementById("modal-desc").textContent=desc;
+}
+function closeModal(){ document.getElementById("modal").style.display="none"; }
+</script>
 </body>
 </html>
